@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formulario Restaurante Elegante</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      font-family: 'Lato', 'Segoe UI', sans-serif;
+      background:
+        linear-gradient(rgba(30,20,10,0.6), rgba(30,20,10,0.6)),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #4a4036;
+    }
+    body {
+      display: flex; justify-content: center;
+      padding: 40px 20px;
+    }
+    .form-wrapper {
+      background-color: rgba(240,240,240,0.96);
+      max-width: 700px; width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      padding: 40px 50px;
+      color: #3c342c;
+      max-height: 90vh; overflow-y: auto;
+    }
+    h1 {
+      margin-bottom: 30px;
+      font-weight: 600;
+      font-size: 2.1rem;
+      text-align: center;
+      letter-spacing: 1px;
+      color: #3a2f24;
+      font-style: normal;
+    }
+    label {
+      display: block; margin-bottom: 8px;
+      font-weight: 600; font-size: 1rem;
+    }
+    input, select, textarea {
+      width: 100%; padding: 14px 16px;
+      margin-bottom: 25px;
+      border: 1.6px solid #c4b8a5;
+      border-radius: 10px;
+      background-color: #fff;
+      font-size: 1rem;
+      color: #4a4036;
+      font-family: inherit;
+      resize: vertical;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #a0896c;
+      box-shadow: 0 0 6px rgba(160,137,108,0.3);
+    }
+    textarea { min-height: 100px; }
+    button[type="submit"] {
+      background-color: #a78b5e;
+      border: none; padding: 16px; width: 100%;
+      color: #fffefc; font-size: 1.1rem;
+      font-weight: 700; border-radius: 12px;
+      cursor: pointer; letter-spacing: 0.8px;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 12px rgba(167,139,94,0.6);
+    }
+    button[type="submit"]:hover {
+      background-color: #8f7a4e;
+      box-shadow: 0 6px 18px rgba(143,122,78,0.8);
+    }
+    .section-title {
+      font-weight: 600; font-size: 1.2rem;
+      margin-top: 30px; margin-bottom: 15px;
+      border-bottom: 2px solid #d0c3af;
+      padding-bottom: 6px; color: #5a4a3e;
+    }
+    @media (max-width: 600px) {
+      .form-wrapper { padding: 30px 20px; max-height: none; }
+      h1 { font-size: 1.8rem; letter-spacing: 0.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-wrapper" role="main">
+    <h1>Tu Experiencia Gourmet Comienza Aquí</h1>
+    <form action="https://formspree.io/f/mpwlgvov" method="POST" novalidate>
+      <label for="name">Nombre completo <sup>*</sup></label>
+      <input type="text" id="name" name="name" placeholder="Ejemplo: Juan Pérez" required />
+      <label for="email">Correo electrónico <sup>*</sup></label>
+      <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required />
+      <label for="phone">Teléfono de contacto <sup>*</sup></label>
+      <input type="tel" id="phone" name="phone" placeholder="+34 600 123 456" required />
+      <div class="section-title">Detalles de la Reserva</div>
+      <label for="date">Fecha de la reserva <sup>*</sup></label>
+      <input type="date" id="date" name="reservation-date" required />
+      <label for="time">Hora de la reserva <sup>*</sup></label>
+      <input type="time" id="time" name="reservation-time" required />
+      <label for="guests">Número de personas <sup>*</sup></label>
+      <select id="guests" name="guests" required>
+        <option value="" disabled selected>Selecciona cantidad</option>
+        <option value="1">1 persona</option><option value="2">2 personas</option>
+        <option value="3">3 personas</option><option value="4">4 personas</option>
+        <option value="5">5 personas</option><option value="6+">6 o más</option>
+      </select>
+      <label for="table-location">Preferencia de ubicación (opcional)</label>
+      <select id="table-location" name="table-location">
+        <option value="" disabled selected>Seleccione una opción</option>
+        <option value="ventana">Mesa junto a la ventana</option>
+        <option value="interior">Mesa interior</option>
+        <option value="terraza">Terraza</option>
+        <option value="privado">Salón privado</option>
+        <option value="ninguna">Sin preferencia</option>
+      </select>
+      <label for="occasion">Ocasión especial (opcional)</label>
+      <select id="occasion" name="occasion">
+        <option value="" disabled selected>Seleccione una opción</option>
+        <option value="aniversario">Aniversario</option>
+        <option value="cumpleaños">Cumpleaños</option>
+        <option value="negocios">Cena de negocios</option>
+        <option value="romántica">Cena romántica</option>
+        <option value="otra">Otra</option>
+      </select>
+      <label for="dietary">Preferencias dietéticas o alergias</label>
+      <textarea id="dietary" name="dietary" placeholder="Por ejemplo: vegetariano, sin gluten, alergia a frutos secos..."></textarea>
+      <div class="section-title">Comentarios y Feedback</div>
+      <label for="experience">¿Has visitado nuestro restaurante antes?</label>
+      <select id="experience" name="experience" required>
+        <option value="" disabled selected>Seleccione una opción</option>
+        <option value="primera-vez">Es mi primera vez</option>
+        <option value="ocasional">Ocasionalmente</option>
+        <option value="frecuente">Soy cliente frecuente</option>
+      </select>
+      <label for="rating">Califica tu experiencia anterior (si aplica)</label>
+      <select id="rating" name="rating">
+        <option value="" disabled selected>Seleccione una opción</option>
+        <option value="5">⭐️⭐️⭐️⭐️⭐️ Excelente</option>
+        <option value="4">⭐️⭐️⭐️⭐️ Muy buena</option>
+        <option value="3">⭐️⭐️⭐️ Regular</option>
+        <option value="2">⭐️⭐️ Mala</option>
+        <option value="1">⭐️ Muy mala</option>
+      </select>
+      <label for="comments">Comentarios adicionales</label>
+      <textarea id="comments" name="comments" placeholder="¿Deseas compartir algo más?"></textarea>
+      <button type="submit">Enviar Reserva</button>
+    </form>
+  </div>
+</body>
+</html>
+
